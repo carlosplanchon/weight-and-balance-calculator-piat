@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pipistrel Alpha Trainer - W&B</title>
     <link rel="icon" type="image/png" href="assets/light_aircraft_favicon.png">
-    <link rel="stylesheet" href="assets/tailwind.css?v=18d87586">
+    <link rel="stylesheet" href="assets/tailwind.css?v=13c0a0c8">
     <!-- Alpine JS (v3.15.12 pinned, served locally so the app works offline) -->
     <script defer src="assets/alpinejs-3.15.12.min.js"></script>
 
@@ -97,7 +97,7 @@
 
                 <!-- 1. Aircraft Selection -->
                 <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-blue-500">
-                    <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1" x-text="t('sec_aircraft')"></h2>
+                    <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1 border-gray-200" x-text="t('sec_aircraft')"></h2>
                     <div class="mb-4">
                         <label class="block text-sm font-bold text-gray-700 mb-1" x-text="t('registration')"></label>
                         <select x-model="selectedPlaneId" @change="loadPlaneData()"
@@ -140,7 +140,7 @@
                                 @input="update"
                                 :disabled="selectedPlaneId !== 'custom'"
                                 :class="selectedPlaneId !== 'custom' ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : 'bg-white text-gray-800'"
-                                class="w-full mt-1 p-2 border rounded-sm focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                                class="w-full mt-1 p-2 border rounded-sm focus:ring-blue-500 focus:border-blue-500 transition-colors border-gray-200">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-600"><span x-text="t('empty_arm')"></span> (<span x-text="labels.arm"></span>)</label>
@@ -149,7 +149,7 @@
                                 @input="update"
                                 :disabled="selectedPlaneId !== 'custom'"
                                 :class="selectedPlaneId !== 'custom' ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : 'bg-white text-gray-800'"
-                                class="w-full mt-1 p-2 border rounded-sm focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                                class="w-full mt-1 p-2 border rounded-sm focus:ring-blue-500 focus:border-blue-500 transition-colors border-gray-200">
                         </div>
                     </div>
                 </div>
@@ -159,7 +159,7 @@
                     <!-- The panel edge turns red only for a limit that is actually broken;
                          a pending field speaks through its own amber note below -->
 
-                    <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1" x-text="t('sec_load')"></h2>
+                    <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1 border-gray-200" x-text="t('sec_load')"></h2>
                     <div class="space-y-4">
                         <!-- PILOT -->
                         <div>
@@ -207,7 +207,7 @@
                         </div>
 
                         <!-- BAGGAGE -->
-                        <div class="pt-2 border-t">
+                        <div class="pt-2 border-t border-gray-200">
                             <div class="flex justify-between items-center">
                                 <label class="text-sm font-medium text-gray-700 w-1/3"><span x-text="t('baggage')"></span> (<span x-text="labels.weight"></span>)</label>
                                 <input type="number" min="0" x-model.number="load.baggage" @input="update" :class="load.baggage > currentLimits.maxBaggage ? 'border-red-500 bg-red-50' : 'border-gray-300'" class="w-24 p-1 border rounded-sm text-right transition-colors">
@@ -223,7 +223,7 @@
 
                 <!-- 3. Performance & Fuel -->
                 <div class="bg-white p-5 rounded-lg shadow-sm">
-                    <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1" x-text="t('sec_perf')"></h2>
+                    <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1 border-gray-200" x-text="t('sec_perf')"></h2>
                     <div class="mb-4">
                         <label class="block text-sm font-bold text-gray-700 mb-1" x-text="t('power_setting')"></label>
                         <select x-model="selectedPerfIndex" @change="update" class="w-full p-2 border border-green-300 bg-green-50 rounded-sm text-sm font-semibold text-slate-700">
@@ -236,7 +236,7 @@
                         <div class="flex justify-between items-center">
                             <label class="text-sm font-medium text-gray-700"><span x-text="t('fuel_start')"></span> (<span x-text="labels.fuel"></span>)</label>
                             <!-- Input max = total tank capacity per unit system; update() clamps as well -->
-                            <input type="number" min="0" :max="currentLimits.maxFuelTotal" x-model.number="fuel.startAmount" @input="update" class="w-24 p-1 border rounded-sm text-right font-bold text-blue-600">
+                            <input type="number" min="0" :max="currentLimits.maxFuelTotal" x-model.number="fuel.startAmount" @input="update" class="w-24 p-1 border rounded-sm text-right font-bold text-blue-600 border-gray-200">
                         </div>
 
                         <!-- ALERT: fuel entered but at or below the unusable amount -->
@@ -245,9 +245,9 @@
                         </div>
                         <div class="flex justify-between items-center">
                             <label class="text-sm font-medium text-gray-700"><span x-text="t('flight_time')"></span></label>
-                            <input type="number" min="0" step="0.1" x-model.number="fuel.flightTime" @input="update" class="w-24 p-1 border rounded-sm text-right">
+                            <input type="number" min="0" step="0.1" x-model.number="fuel.flightTime" @input="update" class="w-24 p-1 border rounded-sm text-right border-gray-200">
                         </div>
-                        <div class="text-sm text-gray-600 bg-gray-50 p-2 rounded-sm border space-y-2">
+                        <div class="text-sm text-gray-600 bg-gray-50 p-2 rounded-sm border space-y-2 border-gray-200">
                              <div class="flex justify-between">
                                 <span x-text="t('fuel_flow')"></span>
                                 <span class="font-bold" x-text="currentFuelFlow + ' ' + labels.flow"></span>
@@ -261,7 +261,7 @@
                                 <span x-text="fmt(fuelResults.remainingAmount, labels.fuel, fuelPending)"></span>
                             </div>
                             <!-- Read as a pair: what the plan asks for vs. what the fuel gives -->
-                            <div class="flex justify-between border-t pt-1 text-blue-700">
+                            <div class="flex justify-between border-t pt-1 text-blue-700 border-gray-200">
                                 <span x-text="t('est_range')"></span>
                                 <span>~<span class="font-bold" x-text="fuelResults.rangeNM"></span> NM</span>
                             </div>
@@ -303,7 +303,7 @@
                     <p class="text-sm font-bold text-red-600" x-text="t('select_prompt')"></p>
                 </div>
                 <div class="bg-white p-5 rounded-lg shadow-sm" x-show="planeSelected">
-                    <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1" x-text="t('results')"></h2>
+                    <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1 border-gray-200" x-text="t('results')"></h2>
                     <table class="w-full text-sm text-left">
                         <thead class="bg-gray-100 text-gray-600">
                             <tr>
@@ -317,7 +317,7 @@
                                 <th class="p-2" x-text="t('status')"></th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y">
+                        <tbody class="divide-y divide-gray-200">
                             <tr>
                                 <td class="p-2 font-bold text-blue-600" x-text="t('phase_to')"></td>
                                 <td class="p-2" x-text="num(results.takeoff.weight)"></td>
@@ -357,7 +357,7 @@
 
         <!-- Detail Table -->
         <div class="bg-white p-6 rounded-lg shadow-sm mt-6" x-show="planeSelected">
-            <h2 class="font-bold text-lg mb-4 text-slate-700 border-b pb-2" x-text="t('sec_detail')"></h2>
+            <h2 class="font-bold text-lg mb-4 text-slate-700 border-b pb-2 border-gray-200" x-text="t('sec_detail')"></h2>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left border-collapse">
                     <thead class="bg-gray-100 text-gray-700 border-b-2 border-gray-300">
