@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Generate the minified Tailwind CSS at assets/tailwind.css.
-# Scans index.html per tailwind.config.js.
+# Scans index.html per the @source line in input.css.
 
 set -euo pipefail
 
@@ -11,7 +11,7 @@ if [ ! -d node_modules ]; then
     npm install
 fi
 
-npx tailwindcss -i ./input.css -o ./assets/tailwind.css --minify
+npx @tailwindcss/cli -i ./input.css -o ./assets/tailwind.css --minify
 
 # Cache busting: stamp the build's content hash as a query string on the page
 # that links the stylesheet. Static servers usually send no Cache-Control, so

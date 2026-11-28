@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pipistrel Alpha Trainer - W&B</title>
     <link rel="icon" type="image/png" href="assets/light_aircraft_favicon.png">
-    <link rel="stylesheet" href="assets/tailwind.css?v=4d255223">
+    <link rel="stylesheet" href="assets/tailwind.css?v=18d87586">
     <!-- Alpine JS (v3.15.12 pinned, served locally so the app works offline) -->
     <script defer src="assets/alpinejs-3.15.12.min.js"></script>
 
@@ -36,20 +36,20 @@
             <div class="mt-4 md:mt-0 flex flex-col items-end gap-2">
                 <!-- Language Switcher -->
                 <div class="flex bg-gray-200 rounded-lg p-1">
-                    <button @click="setLang('es')" :class="lang === 'es' ? 'bg-white shadow text-blue-700' : 'text-gray-500 hover:text-gray-700'" class="px-3 py-1 rounded-md text-xs font-bold transition-all">ES</button>
-                    <button @click="setLang('en')" :class="lang === 'en' ? 'bg-white shadow text-blue-700' : 'text-gray-500 hover:text-gray-700'" class="px-3 py-1 rounded-md text-xs font-bold transition-all">EN</button>
+                    <button @click="setLang('es')" :class="lang === 'es' ? 'bg-white shadow-sm text-blue-700' : 'text-gray-500 hover:text-gray-700'" class="px-3 py-1 rounded-md text-xs font-bold transition-all">ES</button>
+                    <button @click="setLang('en')" :class="lang === 'en' ? 'bg-white shadow-sm text-blue-700' : 'text-gray-500 hover:text-gray-700'" class="px-3 py-1 rounded-md text-xs font-bold transition-all">EN</button>
                 </div>
                 <!-- Unit Switcher -->
                 <div class="flex bg-gray-200 rounded-lg p-1">
-                    <button @click="setUnits('metric')" :class="units === 'metric' ? 'bg-white shadow text-blue-700' : 'text-gray-500 hover:text-gray-700'" class="px-4 py-2 rounded-md text-sm font-bold transition-all" x-text="t('metric')"></button>
-                    <button @click="setUnits('imperial')" :class="units === 'imperial' ? 'bg-white shadow text-blue-700' : 'text-gray-500 hover:text-gray-700'" class="px-4 py-2 rounded-md text-sm font-bold transition-all" x-text="t('imperial')"></button>
+                    <button @click="setUnits('metric')" :class="units === 'metric' ? 'bg-white shadow-sm text-blue-700' : 'text-gray-500 hover:text-gray-700'" class="px-4 py-2 rounded-md text-sm font-bold transition-all" x-text="t('metric')"></button>
+                    <button @click="setUnits('imperial')" :class="units === 'imperial' ? 'bg-white shadow-sm text-blue-700' : 'text-gray-500 hover:text-gray-700'" class="px-4 py-2 rounded-md text-sm font-bold transition-all" x-text="t('imperial')"></button>
                 </div>
             </div>
         </header>
 
         <!-- STATUS SUMMARY: W&B, load and fuel as separate states. Sticky on all screen sizes. -->
         <div class="sticky top-0 z-20 mb-6">
-            <div class="bg-white rounded-lg shadow border border-gray-200 p-3">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3">
                 <div x-show="!planeSelected" class="text-center text-sm font-bold text-red-600 py-1" x-text="t('select_prompt')"></div>
                 <div x-show="planeSelected" class="grid grid-cols-3 md:grid-cols-5 gap-2 text-center">
                     <!-- Weight and CG rest on the empty weight, the pilot AND the fuel: while
@@ -96,13 +96,13 @@
             <div class="space-y-6">
 
                 <!-- 1. Aircraft Selection -->
-                <div class="bg-white p-5 rounded-lg shadow border-l-4 border-blue-500">
+                <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-blue-500">
                     <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1" x-text="t('sec_aircraft')"></h2>
                     <div class="mb-4">
                         <label class="block text-sm font-bold text-gray-700 mb-1" x-text="t('registration')"></label>
                         <select x-model="selectedPlaneId" @change="loadPlaneData()"
                             :class="planeSelected ? 'border-blue-300 bg-blue-50' : 'border-red-500 bg-red-50'"
-                            class="w-full p-2 border rounded font-bold text-slate-700 focus:ring-blue-500 focus:border-blue-500">
+                            class="w-full p-2 border rounded-sm font-bold text-slate-700 focus:ring-blue-500 focus:border-blue-500">
                             <option value="" disabled x-text="t('select_plane')"></option>
                             <template x-for="plane in fleet" :key="plane.id">
                                 <option :value="plane.id" x-text="plane.id === 'custom' ? t('custom_plane') : plane.name"></option>
@@ -112,10 +112,10 @@
                         <p class="text-xs text-gray-500 mt-1" x-show="currentPlaneMeta" x-text="currentPlaneMeta"></p>
                         <!-- Fleet file could not be read: the registrations are simply not
                              there, so say it rather than let the list look complete -->
-                        <p x-show="fleetFailed" class="text-xs bg-amber-50 border border-amber-300 text-amber-800 p-2 rounded mt-1 fade-in" x-cloak>
+                        <p x-show="fleetFailed" class="text-xs bg-amber-50 border border-amber-300 text-amber-800 p-2 rounded-sm mt-1 fade-in" x-cloak>
                             ⚠️ <span x-text="t('fleet_error')"></span>
                         </p>
-                        <p x-show="fleetSkipped > 0" class="text-xs bg-amber-50 border border-amber-300 text-amber-800 p-2 rounded mt-1 fade-in" x-cloak>
+                        <p x-show="fleetSkipped > 0" class="text-xs bg-amber-50 border border-amber-300 text-amber-800 p-2 rounded-sm mt-1 fade-in" x-cloak>
                             ⚠️ <span x-text="t('fleet_skipped').replace('{n}', fleetSkipped)"></span>
                         </p>
                         <!-- Empty weight moves with repaints, instruments and reweighing -->
@@ -130,7 +130,7 @@
                         <p x-show="currentPlaneLimitsFromType" class="text-xs text-amber-600 font-semibold mt-1 fade-in" x-cloak>
                             ⚠️ <span x-text="t('limits_from_type')"></span>
                         </p>
-                        <p x-show="currentPlaneNote" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 p-2 rounded mt-1 fade-in" x-cloak x-text="currentPlaneNote"></p>
+                        <p x-show="currentPlaneNote" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 p-2 rounded-sm mt-1 fade-in" x-cloak x-text="currentPlaneNote"></p>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -140,7 +140,7 @@
                                 @input="update"
                                 :disabled="selectedPlaneId !== 'custom'"
                                 :class="selectedPlaneId !== 'custom' ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : 'bg-white text-gray-800'"
-                                class="w-full mt-1 p-2 border rounded focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                                class="w-full mt-1 p-2 border rounded-sm focus:ring-blue-500 focus:border-blue-500 transition-colors">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-600"><span x-text="t('empty_arm')"></span> (<span x-text="labels.arm"></span>)</label>
@@ -149,13 +149,13 @@
                                 @input="update"
                                 :disabled="selectedPlaneId !== 'custom'"
                                 :class="selectedPlaneId !== 'custom' ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : 'bg-white text-gray-800'"
-                                class="w-full mt-1 p-2 border rounded focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                                class="w-full mt-1 p-2 border rounded-sm focus:ring-blue-500 focus:border-blue-500 transition-colors">
                         </div>
                     </div>
                 </div>
 
                 <!-- 2. Load -->
-                <div class="bg-white p-5 rounded-lg shadow border-l-4" :class="hasLoadErrors ? 'border-red-500' : 'border-gray-200'">
+                <div class="bg-white p-5 rounded-lg shadow-sm border-l-4" :class="hasLoadErrors ? 'border-red-500' : 'border-gray-200'">
                     <!-- The panel edge turns red only for a limit that is actually broken;
                          a pending field speaks through its own amber note below -->
 
@@ -167,14 +167,14 @@
                                 <label class="text-sm font-medium text-gray-700 w-1/3"><span x-text="t('pilot')"></span> (<span x-text="labels.weight"></span>)</label>
                                 <input type="number" min="0" x-model.number="load.pilot" @input="update"
                                     :class="Number.isFinite(load.pilot) && (load.pilot > currentLimits.maxSeat || load.pilot < currentLimits.minPilot) ? 'border-red-500 bg-red-50 text-red-700 font-bold' : 'border-gray-300'"
-                                    class="w-24 p-1 border rounded text-right transition-colors focus:ring-2 focus:ring-blue-200 outline-none">
+                                    class="w-24 p-1 border rounded-sm text-right transition-colors focus:ring-2 focus:ring-blue-200 outline-hidden">
                                 <span class="text-xs text-gray-400 w-auto ml-2 text-right">
                                     <span x-text="t('arm')"></span> (<span x-text="labels.arm"></span>):
                                     <span x-text="currentArms.pilot"></span>
                                 </span>
                             </div>
                             <!-- MAX SEAT WEIGHT ALERT -->
-                            <div x-show="load.pilot > currentLimits.maxSeat" class="text-xs bg-red-100 text-red-700 p-1 rounded mt-1 text-right fade-in border border-red-200">
+                            <div x-show="load.pilot > currentLimits.maxSeat" class="text-xs bg-red-100 text-red-700 p-1 rounded-sm mt-1 text-right fade-in border border-red-200">
                                 ⚠️ <span class="font-bold" x-text="t('alert')"></span> <span x-text="t('err_seat_max')"></span> (> <span x-text="currentLimits.maxSeat"></span> <span x-text="labels.weight"></span>)
                             </div>
                             <!-- Empty and below-minimum are different situations: 'below
@@ -189,20 +189,20 @@
                                 <label class="text-sm font-medium text-gray-700 w-1/3"><span x-text="t('copilot')"></span> (<span x-text="labels.weight"></span>)</label>
                                 <input type="number" min="0" x-model.number="load.copilot" @input="update"
                                     :class="load.copilot > currentLimits.maxSeat ? 'border-red-500 bg-red-50 text-red-700 font-bold' : 'border-gray-300'"
-                                    class="w-24 p-1 border rounded text-right transition-colors focus:ring-2 focus:ring-blue-200 outline-none">
+                                    class="w-24 p-1 border rounded-sm text-right transition-colors focus:ring-2 focus:ring-blue-200 outline-hidden">
                                 <span class="text-xs text-gray-400 w-auto ml-2 text-right">
                                     <span x-text="t('arm')"></span> (<span x-text="labels.arm"></span>):
                                     <span x-text="currentArms.copilot"></span>
                                 </span>
                             </div>
                             <!-- MAX SEAT WEIGHT ALERT -->
-                            <div x-show="load.copilot > currentLimits.maxSeat" class="text-xs bg-red-100 text-red-700 p-1 rounded mt-1 text-right fade-in border border-red-200">
+                            <div x-show="load.copilot > currentLimits.maxSeat" class="text-xs bg-red-100 text-red-700 p-1 rounded-sm mt-1 text-right fade-in border border-red-200">
                                 ⚠️ <span class="font-bold" x-text="t('alert')"></span> <span x-text="t('err_seat_max')"></span> (> <span x-text="currentLimits.maxSeat"></span> <span x-text="labels.weight"></span>)
                             </div>
                         </div>
 
                         <!-- STRUCTURAL ALERT (max occupants) -->
-                        <div x-show="(load.pilot + load.copilot) > currentLimits.maxOccupants" class="bg-red-100 border border-red-400 text-red-700 px-2 py-1 rounded text-xs text-center fade-in">
+                        <div x-show="(load.pilot + load.copilot) > currentLimits.maxOccupants" class="bg-red-100 border border-red-400 text-red-700 px-2 py-1 rounded-sm text-xs text-center fade-in">
                             ⚠️ <strong x-text="t('err_struct_title')"></strong> <span x-text="t('err_struct_msg') + ' ' + currentLimits.maxOccupants"></span>.
                         </div>
 
@@ -210,7 +210,7 @@
                         <div class="pt-2 border-t">
                             <div class="flex justify-between items-center">
                                 <label class="text-sm font-medium text-gray-700 w-1/3"><span x-text="t('baggage')"></span> (<span x-text="labels.weight"></span>)</label>
-                                <input type="number" min="0" x-model.number="load.baggage" @input="update" :class="load.baggage > currentLimits.maxBaggage ? 'border-red-500 bg-red-50' : 'border-gray-300'" class="w-24 p-1 border rounded text-right transition-colors">
+                                <input type="number" min="0" x-model.number="load.baggage" @input="update" :class="load.baggage > currentLimits.maxBaggage ? 'border-red-500 bg-red-50' : 'border-gray-300'" class="w-24 p-1 border rounded-sm text-right transition-colors">
                                 <span class="text-xs text-gray-400 w-auto ml-2 text-right">
                                     <span x-text="t('arm')"></span> (<span x-text="labels.arm"></span>):
                                     <span x-text="currentArms.baggage"></span>
@@ -222,32 +222,32 @@
                 </div>
 
                 <!-- 3. Performance & Fuel -->
-                <div class="bg-white p-5 rounded-lg shadow">
+                <div class="bg-white p-5 rounded-lg shadow-sm">
                     <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1" x-text="t('sec_perf')"></h2>
                     <div class="mb-4">
                         <label class="block text-sm font-bold text-gray-700 mb-1" x-text="t('power_setting')"></label>
-                        <select x-model="selectedPerfIndex" @change="update" class="w-full p-2 border border-green-300 bg-green-50 rounded text-sm font-semibold text-slate-700">
+                        <select x-model="selectedPerfIndex" @change="update" class="w-full p-2 border border-green-300 bg-green-50 rounded-sm text-sm font-semibold text-slate-700">
                             <template x-for="(profile, index) in perfProfiles" :key="index">
                                 <option :value="index" x-text="profile.hp + '% HP @ ' + profile.rpm + ' RPM (' + profile.ktas + ' KTAS)'"></option>
                             </template>
                         </select>
                     </div>
-                    <div class="space-y-3">
+                    <div class="flex flex-col gap-3">
                         <div class="flex justify-between items-center">
                             <label class="text-sm font-medium text-gray-700"><span x-text="t('fuel_start')"></span> (<span x-text="labels.fuel"></span>)</label>
                             <!-- Input max = total tank capacity per unit system; update() clamps as well -->
-                            <input type="number" min="0" :max="currentLimits.maxFuelTotal" x-model.number="fuel.startAmount" @input="update" class="w-24 p-1 border rounded text-right font-bold text-blue-600">
+                            <input type="number" min="0" :max="currentLimits.maxFuelTotal" x-model.number="fuel.startAmount" @input="update" class="w-24 p-1 border rounded-sm text-right font-bold text-blue-600">
                         </div>
 
                         <!-- ALERT: fuel entered but at or below the unusable amount -->
-                        <div x-show="fuelBelowUnusable" class="text-xs bg-red-100 border border-red-400 text-red-700 p-2 rounded mt-1 fade-in font-bold">
+                        <div x-show="fuelBelowUnusable" class="text-xs bg-red-100 border border-red-400 text-red-700 p-2 rounded-sm fade-in font-bold">
                             ⚠️ <span x-text="t('warn_fuel_unusable')"></span> (<span x-text="currentUnusableFuel"></span> <span x-text="labels.fuel"></span>)
                         </div>
                         <div class="flex justify-between items-center">
                             <label class="text-sm font-medium text-gray-700"><span x-text="t('flight_time')"></span></label>
-                            <input type="number" min="0" step="0.1" x-model.number="fuel.flightTime" @input="update" class="w-24 p-1 border rounded text-right">
+                            <input type="number" min="0" step="0.1" x-model.number="fuel.flightTime" @input="update" class="w-24 p-1 border rounded-sm text-right">
                         </div>
-                        <div class="text-sm text-gray-600 bg-gray-50 p-2 rounded border space-y-2">
+                        <div class="text-sm text-gray-600 bg-gray-50 p-2 rounded-sm border space-y-2">
                              <div class="flex justify-between">
                                 <span x-text="t('fuel_flow')"></span>
                                 <span class="font-bold" x-text="currentFuelFlow + ' ' + labels.flow"></span>
@@ -284,11 +284,11 @@
                                 </span>
                             </div>
                         </div>
-                        <div x-show="!fuelPending && fuelResults.remainingAmount < 0" class="p-2 bg-red-100 border border-red-400 text-red-700 text-xs rounded fade-in">
+                        <div x-show="!fuelPending && fuelResults.remainingAmount < 0" class="p-2 bg-red-100 border border-red-400 text-red-700 text-xs rounded-sm fade-in">
                             ⚠️ <strong x-text="t('danger')"></strong>: <span x-text="t('err_fuel')"></span>
                         </div>
                         <!-- LOW RESERVE ALERT (< 30 min) -->
-                        <div x-show="!fuelPending && fuelResults.remainingAmount >= 0 && fuelResults.remainingTime < 0.5" class="mt-2 p-2 bg-amber-100 border border-amber-400 text-amber-800 text-xs rounded fade-in">
+                        <div x-show="!fuelPending && fuelResults.remainingAmount >= 0 && fuelResults.remainingTime < 0.5" class="p-2 bg-amber-100 border border-amber-400 text-amber-800 text-xs rounded-sm fade-in">
                             ⚠️ <strong x-text="t('warn_fuel_res')"></strong>
                             (<span x-text="Math.floor(fuelResults.remainingTime * 60)"></span> min)
                         </div>
@@ -297,12 +297,12 @@
             </div>
 
             <!-- OUTPUTS -->
-            <div class="space-y-6">
+            <div class="flex flex-col gap-6">
                 <!-- No registration selected, no results: prevents a green state built on generic data -->
-                <div x-show="!planeSelected" class="bg-white p-5 rounded-lg shadow border-l-4 border-red-500">
+                <div x-show="!planeSelected" class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-red-500">
                     <p class="text-sm font-bold text-red-600" x-text="t('select_prompt')"></p>
                 </div>
-                <div class="bg-white p-5 rounded-lg shadow" x-show="planeSelected">
+                <div class="bg-white p-5 rounded-lg shadow-sm" x-show="planeSelected">
                     <h2 class="font-bold text-lg mb-3 text-slate-700 border-b pb-1" x-text="t('results')"></h2>
                     <table class="w-full text-sm text-left">
                         <thead class="bg-gray-100 text-gray-600">
@@ -332,7 +332,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    <div class="mt-4 space-y-2">
+                    <div class="mt-4 flex flex-col gap-2">
                         <!-- Gated on wbPending: a weight built on a missing empty weight, pilot
                              or tank reading is not under the minimum, it is simply not known yet -->
                         <div x-show="showLimitWarnings && results.takeoff.weight > currentLimits.mtom" class="text-xs text-red-600 font-bold fade-in">⚠️ <span x-text="t('warn_mtom')"></span></div>
@@ -342,9 +342,9 @@
                         <div x-show="showLimitWarnings && (results.landing.cg < currentLimits.fwd || results.landing.cg > currentLimits.aft)" class="text-xs text-red-600 font-bold fade-in">⚠️ <span x-text="t('warn_cg_ldg')"></span></div>
                     </div>
                 </div>
-                <div class="bg-white p-5 rounded-lg shadow" x-show="planeSelected">
+                <div class="bg-white p-5 rounded-lg shadow-sm" x-show="planeSelected">
                     <h2 class="font-bold text-lg mb-3 text-slate-700" x-text="t('envelope')"></h2>
-                    <canvas id="wbChart" width="400" height="300" class="w-full h-auto rounded"></canvas>
+                    <canvas id="wbChart" width="400" height="300" class="w-full h-auto rounded-sm"></canvas>
                     <div class="flex flex-wrap gap-2 mt-2 text-xs text-gray-600">
                         <span><span class="legend-dot" style="background: #2563eb"></span><span x-text="t('legend_to')"></span></span>
                         <span><span class="legend-dot" style="background: #16a34a"></span><span x-text="t('legend_ldg')"></span></span>
@@ -356,7 +356,7 @@
         </div>
 
         <!-- Detail Table -->
-        <div class="bg-white p-6 rounded-lg shadow mt-6" x-show="planeSelected">
+        <div class="bg-white p-6 rounded-lg shadow-sm mt-6" x-show="planeSelected">
             <h2 class="font-bold text-lg mb-4 text-slate-700 border-b pb-2" x-text="t('sec_detail')"></h2>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left border-collapse">
@@ -409,7 +409,7 @@
         </div>
 
         <footer class="mt-10 text-center text-sm pb-5">
-            <div class="bg-yellow-50 border border-yellow-300 rounded-lg p-4 shadow-sm mb-4 max-w-4xl mx-auto">
+            <div class="bg-yellow-50 border border-yellow-300 rounded-lg p-4 shadow-xs mb-4 max-w-4xl mx-auto">
                 <!-- Always visible: not-for-real-use notice + safety warning. The rest is collapsed. -->
                 <p class="text-gray-700 mb-2" x-html="t('footer_disclaimer1')"></p>
                 <p class="text-gray-700 mb-2" x-html="t('footer_disclaimer5')"></p>
@@ -1847,7 +1847,7 @@
                             assert.equal(vm.fleetSkipped, bad.length, `All ${bad.length} bad entries skipped`);
                             assert.equal(vm.fleet.length, 4, 'Only the good one was added to the three handbook entries');
                             assert.equal(vm.fleet.find(p => p.id === 'custom').data.metric.weight, 308,
-                                'And the reserved entry it tried to shadow is untouched');
+                                'And the reserved entry it tried to shadow-sm is untouched');
                         });
 
                         QUnit.test('A duplicate registration is rejected', function(assert) {

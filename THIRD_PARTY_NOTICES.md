@@ -39,7 +39,7 @@ part in the calculator itself.
 
 ## Tailwind CSS
 
-- Version: 3.4.19
+- Version: 4.3.5
 - License: MIT
 - Copyright: Copyright (c) Tailwind Labs, Inc.
 - Home: https://tailwindcss.com
