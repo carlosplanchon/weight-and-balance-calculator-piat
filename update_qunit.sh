@@ -48,6 +48,11 @@ for f in "${FILES[@]}"; do
     sed -i -E "s/qunit-[0-9]+\.[0-9]+\.[0-9]+\.css/${NEW_CSS}/g" "$f"
 done
 
+# Keep the notice in step with the files it describes. The version line is
+# only rewritten inside the QUnit section: the Alpine.js one has its own.
+sed -i -E "s/qunit-[0-9]+\.[0-9]+\.[0-9]+\.js/${NEW_JS}/g; s/qunit-[0-9]+\.[0-9]+\.[0-9]+\.css/${NEW_CSS}/g" THIRD_PARTY_NOTICES.md
+sed -i -E "/^## QUnit/,/^## /s/^- Version: .*/- Version: ${NEW_VERSION}/" THIRD_PARTY_NOTICES.md
+
 # Delete old versions (git keeps the history)
 find assets -maxdepth 1 -name 'qunit-*.js' ! -name "${NEW_JS}" -delete
 find assets -maxdepth 1 -name 'qunit-*.css' ! -name "${NEW_CSS}" -delete

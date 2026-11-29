@@ -37,6 +37,11 @@ for f in "${FILES[@]}"; do
     sed -i -E "s/v[0-9]+\.[0-9]+\.[0-9]+ pinned/v${NEW_VERSION} pinned/g" "$f"
 done
 
+# Keep the notice in step with the bundle it describes. The version line is
+# only rewritten inside the Alpine.js section: the QUnit one has its own.
+sed -i -E "s/alpinejs-[0-9]+\.[0-9]+\.[0-9]+\.min\.js/${NEW_FILE}/g" THIRD_PARTY_NOTICES.md
+sed -i -E "/^## Alpine\.js/,/^## /s/^- Version: .*/- Version: ${NEW_VERSION}/" THIRD_PARTY_NOTICES.md
+
 # Delete old bundles (git keeps the history)
 find assets -maxdepth 1 -name 'alpinejs-*.min.js' ! -name "${NEW_FILE}" -delete
 

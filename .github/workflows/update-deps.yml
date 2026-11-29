@@ -1,0 +1,142 @@
+# Updates the vendored dependencies (Alpine, QUnit) and the Playwright pin with
+# the update_*.sh scripts, checks the result the way a human would before
+# committing (QUnit suite, mutation experiment) and, if anything changed and
+# everything is green, opens (or updates) a PR against main. It never commits
+# to main: a human reviews and merges.
+#
+# The PR is opened with GITHUB_TOKEN, so GitHub creates its Tests run in an
+# approval-required state: approve it from the PR page ("Approve workflows to
+# run"). For gh to be allowed to open the PR at all, the repository setting
+# "Allow GitHub Actions to create and approve pull requests" must be on.
+name: Update deps
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'  # Monday 12:00 UTC = 09:00 in Uruguay
+  workflow_dispatch:
+
+# Two runs at once would race to force-push the same branch.
+concurrency:
+  group: update-deps
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    # The mutation experiment alone takes about ten minutes.
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: ci/update-deps
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      # Each script installs through npm (sha512 checked against the registry),
+      # copies the bundle into assets/, rewrites index.html and
+      # THIRD_PARTY_NOTICES.md, and deletes the previous files.
+      - name: Update dependencies
+        run: |
+          ./update_alpine.sh
+          ./update_qunit.sh
+          ./update_playwright.sh
+
+      - name: Detect changes
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes: dependencies are up to date."
+          fi
+
+      # The runner image ships Google Chrome, which run_tests.sh finds on PATH.
+      - name: Run QUnit suite
+        if: steps.diff.outputs.changed == 'true'
+        run: ./run_tests.sh
+
+      # Bumping Alpine or QUnit rewrites the asset paths in index.html, which
+      # changes its hash, and the mutation-result-current job fails on any
+      # change whose results.json was measured over a different index.html.
+      # A Playwright-only bump leaves index.html alone and skips the run.
+      - name: Re-run the mutation experiment
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "index.html unchanged: the recorded result still applies."
+          else
+            python3 verification/run_mutations.py
+          fi
+          python3 verification/run_mutations.py --check
+
+      # A dependency bump should not move a mutation from one layer to another.
+      # The harness also counts a page that never reports as a catch, so a
+      # starved runner can grow caught_by without any real change. Either way
+      # a human has to look, so the PR says it up front.
+      - name: Compare with the result on main
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git show HEAD:verification/results.json > "$RUNNER_TEMP/main-results.json"
+          python3 - "$RUNNER_TEMP/main-results.json" verification/results.json > "$RUNNER_TEMP/verdict.md" <<'EOF'
+          import json, sys
+          old, new = (json.load(open(p))["results"] for p in sys.argv[1:])
+          before = {r["id"]: r["caught_by"] for r in old}
+          moved = [r["id"] for r in new if before.get(r["id"]) != r["caught_by"]]
+          if moved:
+              print("**caught_by changed for " + ", ".join(moved) + ".** A dependency "
+                    "bump should not move a mutation between layers, and a page that "
+                    "timed out on the runner looks the same: check before merging.")
+          else:
+              print("Every caught_by is identical to main.")
+          EOF
+          cat "$RUNNER_TEMP/verdict.md"
+
+      - name: Create or update the PR
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git show HEAD:package.json > "$RUNNER_TEMP/main-package.json"
+          {
+            echo "Opened by the update-deps workflow. In that job the QUnit suite passed"
+            echo "and verification/results.json matches these changes (the mutation"
+            echo "experiment is re-run whenever index.html changes)."
+            echo
+            node -e '
+              const [before, after] = process.argv.slice(1).map(f => require(f).devDependencies);
+              for (const name of Object.keys(after)) {
+                if (before[name] === after[name]) continue;
+                const major = before[name] && before[name].split(".")[0] !== after[name].split(".")[0];
+                console.log(`- ${name}: ${before[name]} to ${after[name]}` +
+                            (major ? " (**major**: read its upgrade guide before merging)" : ""));
+              }
+            ' "$RUNNER_TEMP/main-package.json" "$PWD/package.json"
+            echo
+            cat "$RUNNER_TEMP/verdict.md"
+            echo
+            echo "The Tests run on this PR waits for approval: GitHub holds runs"
+            echo "triggered by GITHUB_TOKEN until someone with write access starts them."
+          } > "$RUNNER_TEMP/body.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "Automated update of vendored dependencies"
+          git push -f origin "$BRANCH"
+
+          if [ "$(gh pr view "$BRANCH" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+            echo "A PR for ${BRANCH} was already open; the push updated it."
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "Automated update of vendored dependencies" \
+              --body-file "$RUNNER_TEMP/body.md"
+          fi
