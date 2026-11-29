@@ -16,7 +16,7 @@ jobs:
   mutation-result-current:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: The recorded mutation result still matches the source
         run: python3 verification/run_mutations.py --check
@@ -24,9 +24,9 @@ jobs:
   qunit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
 
@@ -45,7 +45,7 @@ jobs:
       # version, so a playwright bump in package.json rotates it by itself.
       - name: Chromium cache
         id: pw-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ steps.pw.outputs.version }}-linux
