@@ -10,7 +10,7 @@
     "@tailwindcss/cli": "4.3.5",
     "alpinejs": "3.15.12",
     "playwright": "1.62.1",
-    "qunit": "2.26.0",
+    "qunit": "3.0.0",
     "tailwindcss": "4.3.5"
   }
 }

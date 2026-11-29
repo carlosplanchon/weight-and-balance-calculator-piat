@@ -1345,12 +1345,31 @@
 
                 const link = document.createElement('link');
                 link.rel = 'stylesheet';
-                link.href = 'assets/qunit-2.26.0.css';
+                link.href = 'assets/qunit-3.0.0.css';
                 document.head.appendChild(link);
 
                 const script = document.createElement('script');
-                script.src = 'assets/qunit-2.26.0.js';
+                script.src = 'assets/qunit-3.0.0.js';
                 script.onload = function() {
+
+                    // QUnit 3's reporter counts tests, not assertions. run_tests.sh,
+                    // verification/run_mutations.py and VERIFICATION.md count
+                    // assertions, so the page writes that summary itself, in the
+                    // wording QUnit 2's reporter used.
+                    let assertionsPassed = 0;
+                    let assertionsFailed = 0;
+                    QUnit.on('assertion', function(assertion) {
+                        if (assertion.passed) { assertionsPassed++; } else { assertionsFailed++; }
+                    });
+                    QUnit.on('runEnd', function(runEnd) {
+                        // An error outside every test fails the run without failing
+                        // an assertion; it must not read as green.
+                        const failed = assertionsFailed || (runEnd.status === 'failed' ? 1 : 0);
+                        const summary = document.createElement('p');
+                        summary.id = 'assertion-summary';
+                        summary.textContent = `${assertionsPassed} assertions of ${assertionsPassed + failed} passed, ${failed} failed`;
+                        document.getElementById('qunit').after(summary);
+                    });
 
                     QUnit.assert.closeTo = function(actual, expected, tolerance, message) {
                         const diff = Math.abs(actual - expected);

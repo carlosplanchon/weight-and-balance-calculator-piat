@@ -26,8 +26,8 @@ linked above, not from a file in this one.
 
 ## QUnit
 
-- Version: 2.26.0
-- Redistributed as: `assets/qunit-2.26.0.js`, `assets/qunit-2.26.0.css`
+- Version: 3.0.0
+- Redistributed as: `assets/qunit-3.0.0.js`, `assets/qunit-3.0.0.css`
 - License: MIT
 - Copyright: Copyright OpenJS Foundation and other contributors, https://openjsf.org/
 - Home: https://qunitjs.com
