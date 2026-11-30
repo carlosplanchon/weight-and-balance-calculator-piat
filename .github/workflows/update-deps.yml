@@ -12,7 +12,7 @@ name: Update deps
 
 on:
   schedule:
-    - cron: '0 12 * * 1'  # Monday 12:00 UTC = 09:00 in Uruguay
+    - cron: '0 12 1 * *'  # The 1st of each month, 12:00 UTC = 09:00 in Uruguay
   workflow_dispatch:
 
 # Two runs at once would race to force-push the same branch.
