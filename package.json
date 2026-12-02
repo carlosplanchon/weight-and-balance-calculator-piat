@@ -8,8 +8,8 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
-    "alpinejs": "3.17.5",
-    "playwright": "1.65.1",
+    "alpinejs": "3.17.6",
+    "playwright": "1.65.2",
     "qunit": "3.0.0",
     "tailwindcss": "4.3.5"
   }
