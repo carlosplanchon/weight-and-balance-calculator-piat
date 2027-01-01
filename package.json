@@ -9,7 +9,7 @@
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
     "alpinejs": "3.17.6",
-    "playwright": "1.65.2",
+    "playwright": "1.66.1",
     "qunit": "3.0.0",
     "tailwindcss": "4.3.5"
   }
